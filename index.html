@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarrin Lal | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* ---- FONT: Black Chancery ----
+   1) Download "BlackChancery.ttf" (free on dafont / fontsc)
+   2) Put it in a folder named "fonts" next to this file
+   If not found, it falls back to cursive fonts. */
+@font-face{font-family:"Black Chancery";src:url("fonts/BlackChancery.ttf") format("truetype");}
+
+:root{--blue:#7dd3fc;--blue2:#38bdf8;--bg:#05080d;--card:#0d141d;--text:#e6f4fb;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Poppins,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo,nav a{font-family:"Black Chancery","Apple Chancery","Lucida Calligraphy",cursive}
+canvas#bg{position:fixed;inset:0;z-index:-1}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 8%;background:rgba(5,8,13,.85);backdrop-filter:blur(8px);z-index:10;border-bottom:1px solid #123}
+.logo{font-size:2rem;color:var(--blue)}
+nav a{color:var(--text);text-decoration:none;margin-left:28px;font-size:1.3rem;position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--blue2);transition:.3s}
+nav a:hover::after{width:100%}
+
+section{min-height:100vh;padding:110px 8% 60px}
+h2{font-size:3rem;color:var(--blue);margin-bottom:40px;text-align:center}
+
+/* HERO */
+#home{display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.hero-text h3{font-size:2.2rem;font-weight:400}
+.hero-text h1{font-size:4.5rem;color:var(--blue2);line-height:1.1}
+.hero-text .role{font-size:1.4rem;margin:14px 0 22px;min-height:2rem}
+.role span{color:var(--blue)}
+.hero-text p{max-width:520px;color:#a9c4d3;line-height:1.7}
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 165px;
+    height: 50px;
+    margin: 26px 12px 0 0;
+    padding: 12px 20px;
+    border: 2px solid var(--blue2);
+    color: var(--blue2);
+    border-radius: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: .3s;
+}
+
+.btn.primary, .btn:hover {
+    background: var(--blue2);
+    color: #000;
+}
+.photo{width:380px;height:380px;background:linear-gradient(135deg,var(--blue2),#fff);
+  clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);padding:5px;animation:float 4s ease-in-out infinite}
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    clip-path: polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);
+    background: #111;
+}
+@keyframes float{50%{transform:translateY(-18px)}}
+
+/* ABOUT / CARDS */
+.about-box{max-width:800px;margin:auto;text-align:center;line-height:1.9;color:#bcd3df}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+.card{background:var(--card);border:1px solid #14344a;border-radius:14px;padding:22px;transition:.35s}
+.card:hover{transform:translateY(-10px);border-color:var(--blue2);box-shadow:0 0 25px rgba(56,189,248,.35)}
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    background: #05080d;
+    padding: 10px;
+}
+.card h3{font-size:1.8rem;color:var(--blue)}
+.card p{color:#a9c4d3;font-size:.92rem;line-height:1.6;margin:8px 0}
+.tags span{display:inline-block;background:#0b2a3b;color:var(--blue);font-size:.75rem;padding:4px 10px;border-radius:20px;margin:4px 4px 0 0}
+.card a{color:var(--blue2);font-size:.9rem;text-decoration:none}
+
+/* SKILLS */
+.skills{max-width:700px;margin:auto}
+.bar{margin-bottom:22px}
+.bar div.l{display:flex;justify-content:space-between;margin-bottom:6px}
+.track{height:10px;background:#0d1b27;border-radius:10px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue2),#e0f7ff);border-radius:10px;transition:width 1.5s}
+
+/* CONTACT */
+.contact a{color:var(--text);text-decoration:none}
+.contact .card{text-align:center}
+.contact .card h3{margin-bottom:6px}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(50px);transition:1s}
+.reveal.show{opacity:1;transform:none}
+footer{text-align:center;padding:25px;color:#6b8797;font-size:.85rem}
+@media(max-width:700px){.hero-text h1{font-size:3rem}.photo{width:260px;height:260px}nav a{margin-left:14px;font-size:1rem}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<nav>
+  <div class="logo">Sarrin Lal</div>
+  <div>
+    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero-text">
+    <h3>Hi, I'm</h3>
+    <h1>Sarrin Lal</h1>
+    <div class="role"><span id="typed"></span><span>|</span></div>
+    <p>Final-year Computer Science Engineering student at Presidency University building secure, scalable backend systems and full-stack apps.</p>
+    <a href="#contact" class="btn primary">Contact Me</a>
+    <a href="#projects" class="btn">My Projects</a>
+    <!-- Optional: put your CV in the folder as cv.pdf -->
+<a href="cv.pdf" class="btn" download="Sarrin_Lal_Resume.pdf">
+    Download CV
+</a>
+  </div>
+  <div class="photo"><img src="images/profile.jpeg" alt="Sarrin Lal"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Me</h2>
+  <div class="about-box reveal">
+    <p>I'm a Computer Science Engineering student at Presidency University (School of CSE), aiming for a Java Backend / SDE role. I started with Java on Android, explored PHP, HTML and CSS, and now build full-stack apps with Python, FastAPI and the MERN stack. I've completed internships at Unified Mentor and Karunadu Technologies, and my final-year project PERIMETER is a verified safety and community response platform.</p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills reveal" id="skillList"></div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="grid">
+
+    <div class="card reveal">
+      <img src="images/perimeter.png" alt="PERIMETER">
+      <h3>PERIMETER</h3>
+      <p>Final-year project: universal verified safety and community response platform with shake-to-SOS, severity-based routing and role-based dashboards.</p>
+      <div class="tags"><span>Python</span><span>FastAPI</span><span>WebSockets</span><span>SQLite</span><span>Android</span></div>
+      <a href="https://github.com/sarrinprojects" target="_blank">GitHub →</a>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/stay.png" alt="STAY">
+      <h3>STAY</h3>
+      <p>Full-stack booking platform (Airbnb-style) with listings, auth and image uploads.</p>
+      <div class="tags"><span>React</span><span>Node.js</span><span>MongoDB</span><span>Cloudinary</span></div>
+      <a href="https://github.com/sarrinprojects" target="_blank">GitHub →</a>
+    </div>
+
+    <div class="card reveal">
+      <img src="images/internhub.png" alt="InternHub">
+      <h3>InternHub</h3>
+      <p>Internship platform with Android Studio based mobile integration.</p>
+      <div class="tags"><span>Android</span><span>Java</span></div>
+      <a href="https://github.com/sarrinprojects" target="_blank">GitHub →</a>
+    </div>
+
+    <!-- COPY a card block above to add more projects. Put image in /images and change src -->
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <h2>Contact Me</h2>
+  <div class="grid">
+    <div class="card reveal"><h3>Email</h3><a href="mailto:sarrin2001@gmail.com">sarrin2001@gmail.com</a></div>
+    <div class="card reveal"><h3>Phone</h3><a href="tel:+919539767189">+91 9539767189</a></div>
+  <div class="card reveal">
+    <h3>LeetCode</h3>
+    <a href="https://leetcode.com/u/sarrin_lal/"
+       target="_blank"
+       rel="noopener noreferrer">
+        View Profile
+    </a>
+</div>
+    <div class="card reveal"><h3>GitHub</h3><a href="https://github.com/sarrinprojects" target="_blank">github.com/sarrinprojects</a></div>
+    <div class="card reveal"><h3>LinkedIn</h3><a href="https://linkedin.com/in/sarrin-lal-13abb2301" target="_blank">sarrin-lal</a></div>
+  </div>
+</section>
+
+<footer>© 2026 Sarrin Lal. All rights reserved.</footer>
+
+<script>
+/* ---- TYPING EFFECT ---- */
+const roles=["Java Backend Developer","Full-Stack Developer","Android Developer","CSE Student"];
+let r=0,c=0,del=false;const el=document.getElementById("typed");
+(function type(){
+  const w=roles[r];
+  el.textContent=del?w.slice(0,--c):w.slice(0,++c);
+  if(!del&&c===w.length){del=true;return setTimeout(type,1400)}
+  if(del&&c===0){del=false;r=(r+1)%roles.length}
+  setTimeout(type,del?50:100);
+})();
+
+/* ---- SKILLS (edit names / % here) ---- */
+const skills=[["Java",85],["Python / FastAPI",75],["React & Node.js",70],["SQL / MongoDB",70],["Android (Java)",75],["HTML / CSS / JS",80]];
+const list=document.getElementById("skillList");
+skills.forEach(([n,p])=>{list.innerHTML+=`<div class="bar"><div class="l"><span>${n}</span><span>${p}%</span></div><div class="track"><div class="fill" data-w="${p}"></div></div></div>`});
+
+/* ---- SCROLL REVEAL + SKILL BARS ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add("show");
+    e.target.querySelectorAll?.(".fill").forEach(f=>f.style.width=f.dataset.w+"%");}
+}),{threshold:.2});
+document.querySelectorAll(".reveal").forEach(x=>io.observe(x));
+
+/* ---- ANIMATED PARTICLE NETWORK BACKGROUND ---- */
+const cv=document.getElementById("bg"),ctx=cv.getContext("2d");let W,H,pts=[];
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+size();addEventListener("resize",size);
+for(let i=0;i<80;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6});
+const mouse={x:-999,y:-999};addEventListener("mousemove",e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+(function draw(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach((p,i)=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+    ctx.fillStyle="#7dd3fc";ctx.beginPath();ctx.arc(p.x,p.y,2,0,6.3);ctx.fill();
+    for(let j=i+1;j<pts.length;j++){
+      const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+      if(d<130){ctx.strokeStyle=`rgba(125,211,252,${1-d/130})`;ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
+    }
+    const m=Math.hypot(p.x-mouse.x,p.y-mouse.y);
+    if(m<160){ctx.strokeStyle=`rgba(56,189,248,${1-m/160})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke();}
+  });
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
